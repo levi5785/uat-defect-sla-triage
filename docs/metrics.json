@@ -1,41 +1,92 @@
 {
+  "project": "uat-defect-sla-triage",
   "metrics": {
     "tests_total": 72,
-    "coverage_line_pct": 97.7,
+    "tests_failed": 0,
+    "coverage_line_pct": 98.4,
     "total_cycles": 200,
     "naive_green_cycles": 140,
     "false_green_cycles": 34,
     "false_green_pct": 24.3,
-    "gate_accuracy_pct": 100.0
+    "gate_correct": 200,
+    "gate_accuracy_pct": 100.0,
+    "sweep_85_false_green": 54,
+    "sweep_90_false_green": 34,
+    "sweep_95_false_green": 16,
+    "cycles_with_sla_breach": 50
   },
-  "anchors": {
-    "tests_total": [
-      "{} tests"
-    ],
-    "coverage_line_pct": [
-      "{}% line coverage"
-    ],
-    "total_cycles": [
-      "{} UAT cycles"
-    ],
-    "naive_green_cycles": [
-      "{} green cycles"
-    ],
-    "false_green_cycles": [
-      "{} false-green releases"
-    ],
-    "false_green_pct": [
-      "{}% false-green"
-    ],
-    "gate_accuracy_pct": [
-      "{}% release gate"
-    ]
-  },
-  "checked_documents": [
-    "README.md",
-    "CHANGELOG.md",
-    "docs/adr/ADR-001-dependency-gating.md",
-    "docs/adr/ADR-002-sla-severity-weighting.md",
-    "docs/adr/ADR-003-measurement-boundary.md"
+  "receipts": [
+    {
+      "key": "total_cycles",
+      "anchors": [
+        "200 UAT",
+        "200 release"
+      ]
+    },
+    {
+      "key": "naive_green_cycles",
+      "anchors": [
+        "140 naive-green",
+        "140 release"
+      ]
+    },
+    {
+      "key": "false_green_cycles",
+      "anchors": [
+        "34 of 140",
+        "34 unsafe"
+      ]
+    },
+    {
+      "key": "false_green_pct",
+      "anchors": [
+        "24.3%"
+      ]
+    },
+    {
+      "key": "gate_correct",
+      "anchors": [
+        "200/200"
+      ]
+    },
+    {
+      "key": "gate_accuracy_pct",
+      "anchors": [
+        "100.0%"
+      ]
+    },
+    {
+      "key": "sweep_85_false_green",
+      "anchors": [
+        "| 85% | 54 |",
+        "54 false-green"
+      ]
+    },
+    {
+      "key": "sweep_95_false_green",
+      "anchors": [
+        "| 95% | 16 |",
+        "16 false-green"
+      ]
+    },
+    {
+      "key": "cycles_with_sla_breach",
+      "anchors": [
+        "50 cycles",
+        "50 of 200"
+      ]
+    },
+    {
+      "key": "tests_total",
+      "anchors": [
+        "72 tests"
+      ]
+    },
+    {
+      "key": "coverage_line_pct",
+      "anchors": [
+        "98.4%"
+      ]
+    }
   ]
 }

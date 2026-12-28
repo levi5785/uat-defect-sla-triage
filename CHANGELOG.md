@@ -1,7 +1,10 @@
 # Changelog
 
-## [v1.0.0] - 2026-12-28
-- Verified release with 72 tests (97.7% line coverage), 3 deterministic experiments, 3 ADRs, creative GitHub Pages explorer, and machine-checked README receipts.
+## [1.1.0] - 2026-12-28
+- Expanded README.md to full 13-section engineering case study with 11 phrase-anchored receipts.
+- Built full-webpage Celadon theme with a crisp 1920x1080 seamless Celadon landscape wallpaper in both repo root (`index.html`, `styles.css`, `.nojekyll`) and `docs/` plus a Celadon Mist / Deep Jade toggle.
+- Upgraded CLI with diagnostic summary table, `--json`, `--min-pass`, `--allow-faults`, and strict exit codes (`0` / `2` / `1`).
+- Hardened `.github/workflows/ci.yml` across Python 3.11-3.13 with verbatim exit-code `2` smoke checks and guarded `$GITHUB_STEP_SUMMARY`.
 
-## [v0.1.0] - 2026-12-28
-- Implemented uat-defect-sla-triage core engine, SQL views, and CLI.
+## [1.0.0] - 2026-12-28
+- Initial dependency-aware UAT release gate, 3 experiments, and 72-test suite.

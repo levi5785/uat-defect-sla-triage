@@ -4,20 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uat-defect-sla-triage"
-version = "1.0.0"
-description = "Dependency-aware UAT release gate replacing vanity pass-rate thresholds."
+version = "1.1.0"
+description = "Dependency-aware UAT release gate catching critical settlement blockers hidden behind 90%+ pass rates."
 readme = "README.md"
-license = { text = "MIT" }
-authors = [{ name = "Lesley Cherian", email = "lesleycherianoffice@gmail.com" }]
 requires-python = ">=3.11"
-dependencies = []
+license = {text = "MIT"}
+authors = [{name = "Lesley Cherian", email = "lesleycherianoffice@gmail.com"}]
+dependencies = [
+    "PyYAML>=6.0",
+]
 
 [project.scripts]
 uat-sla-triage = "uat_defect_sla_triage.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.ruff]
-line-length = 100
-target-version = "py311"

@@ -1,231 +1,188 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>uat-defect-sla-triage :: Technical Case Study Explorer</title>
-<style>
-  :root {
-    --bg: #090d1a;
-    --bg-card: rgba(18, 25, 45, 0.78);
-    --border: rgba(244, 114, 182, 0.22);
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --pink: #f43f8e;
-    --pink-soft: #f9a8d4;
-    --rose-glow: rgba(244, 63, 142, 0.34);
-    --nav-bg: linear-gradient(90deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%);
-    --nav-text: #1e1b2e;
-  }
-  [data-theme="light"] {
-    --bg: #fdf2f8;
-    --bg-card: rgba(255, 255, 255, 0.92);
-    --border: rgba(219, 39, 119, 0.2);
-    --text: #0f172a;
-    --muted: #475569;
-    --pink: #db2777;
-    --pink-soft: #be185d;
-    --rose-glow: rgba(219, 39, 119, 0.18);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background:
-      radial-gradient(circle at 82% 14%, var(--rose-glow), transparent 34%),
-      radial-gradient(circle at 14% 48%, rgba(168, 85, 247, 0.16), transparent 38%),
-      var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-  }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
-  /* Floating blush pill navbar inspired by editorial neon-noir layout */
-  .pill-nav {
-    max-width: 820px; margin: 0 auto 38px;
-    background: var(--nav-bg); color: var(--nav-text);
-    border-radius: 999px; padding: 8px 14px 8px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    box-shadow: 0 10px 34px rgba(244, 63, 142, 0.28);
-    flex-wrap: wrap;
-  }
-  .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 0.92rem; text-transform: uppercase; }
-  .nav-links { display: flex; gap: 16px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
-  .nav-links a { color: var(--nav-text); text-decoration: none; opacity: 0.85; }
-  .nav-links a:hover { opacity: 1; text-decoration: underline; }
-  .nav-cta {
-    background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
-    border: none; border-radius: 999px; padding: 7px 16px; font-size: 0.8rem;
-    font-weight: 700; text-decoration: none; cursor: pointer;
-  }
-  /* Split Hero */
-  .hero {
-    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 32px;
-    align-items: center; margin-bottom: 34px;
-  }
-  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-  .eyebrow {
-    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--pink-soft); font-weight: 700;
-  }
-  h1 { margin: 8px 0 8px; font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.02em; }
-  .cursor-sub { color: var(--pink-soft); font-size: 1.18rem; font-weight: 700; margin: 0 0 14px; }
-  .hero-desc { color: var(--muted); font-size: 0.96rem; margin: 0 0 22px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn-primary {
-    background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
-    padding: 10px 20px; border-radius: 999px; text-decoration: none;
-    font-weight: 700; font-size: 0.88rem; box-shadow: 0 6px 24px rgba(244, 63, 142, 0.42);
-  }
-  .btn-ghost {
-    background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
-    padding: 9px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
-  }
-  .emblem-box {
-    display: flex; justify-content: center; align-items: center;
-    filter: drop-shadow(0 0 28px rgba(244, 63, 142, 0.42));
-  }
-  /* Gradient Tech Ribbon */
-  .ribbon {
-    background: linear-gradient(90deg, rgba(76, 29, 149, 0.65), rgba(190, 24, 93, 0.78), rgba(157, 23, 77, 0.68));
-    border-top: 1px solid rgba(249, 168, 212, 0.25);
-    border-bottom: 1px solid rgba(249, 168, 212, 0.25);
-    padding: 13px 20px; margin: 0 -20px 38px;
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 28px;
-  }
-  .rib-item { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; color: #fdf2f8; }
-  .rib-dot { width: 8px; height: 8px; border-radius: 50%; background: #f9a8d4; box-shadow: 0 0 10px #f9a8d4; }
-  /* KPI Bento */
-  .section-head { text-align: center; margin: 0 0 22px; }
-  .section-head h2 { margin: 0; font-size: 1.55rem; color: var(--pink-soft); }
-  .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
-  .bento {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px; margin-bottom: 34px;
-  }
-  .card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    backdrop-filter: blur(12px); border-radius: 16px; padding: 20px;
-  }
-  .kpi-l { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  .kpi-v { font-size: 1.75rem; font-weight: 800; margin: 6px 0 2px; }
-  .kpi-s { font-size: 0.84rem; color: var(--muted); }
-  /* Explorer Table */
-  .search-bar {
-    background: rgba(9, 13, 26, 0.65); color: var(--text); border: 1px solid var(--border);
-    padding: 9px 14px; border-radius: 999px; min-width: 280px; margin-bottom: 16px;
-  }
-  [data-theme="light"] .search-bar { background: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
-  th { color: var(--pink-soft); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  /* ADR Cards */
-  .adr-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px; margin-top: 26px;
-  }
-  .adr-card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 18px;
-  }
-  .adr-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--pink-soft); }
-  .adr-card h4 { margin: 8px 0 6px; font-size: 0.98rem; }
-  .adr-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
-  .adr-pill {
-    display: inline-block; padding: 3px 10px; border-radius: 999px;
-    background: rgba(244, 63, 142, 0.16); color: var(--pink-soft); font-size: 0.74rem; font-weight: 700;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>uat-defect-sla-triage | Celadon Case Study</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="wrap">
-  <nav class="pill-nav">
-    <span class="brand">LESLEY CHERIAN</span>
-    <div class="nav-links">
-      <a href="https://levi5785.github.io/">PORTFOLIO</a>
-      <a href="#kpis">METRICS</a>
-      <a href="#explorer">EXPLORER</a>
-      <a href="#adrs">DECISIONS</a>
-    </div>
-    <a class="nav-cta" href="https://github.com/levi5785/uat-defect-sla-triage">GitHub Repo</a>
-  </nav>
-
-  <section class="hero">
-    <div>
-      <div class="eyebrow">TECHNICAL CASE STUDY // levi5785</div>
-      <h1>uat-defect-sla-triage</h1>
-      <p class="cursor-sub">Dependency-Aware UAT Release Gate and Defect SLA Triage|</p>
-      <p class="hero-desc">A UAT pass-rate percentage weights every test case equally, so it structurally cannot tell whether a 94% pass rate is safe to release or hides a critical settlement blocker.</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="#explorer">Inspect Audited Findings</a>
-        <a class="btn-ghost" href="https://levi5785.github.io/">Back to Hub</a>
-        <button class="btn-ghost" id="themeBtn" type="button">Light / Dark</button>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>uat-defect-sla-triage</div>
+      <div class="nav-links">
+        <a href="#findings">Findings</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#sweep">Gate Sweep</a>
+        <a href="#explorer">False-Green Explorer</a>
+        <a href="#adrs">ADRs</a>
+        <button class="btn" id="themeToggle" type="button">Celadon Mist / Deep Jade</button>
+        <a class="btn" href="https://github.com/levi5785/uat-defect-sla-triage">GitHub Repo</a>
       </div>
     </div>
-    <div class="emblem-box">
-      <svg width="260" height="240" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luminous fintech fan emblem">
-        <defs>
-          <radialGradient id="fanGlow" cx="50%" cy="62%" r="55%">
-            <stop offset="0%" stop-color="#f43f8e" stop-opacity="0.95"/>
-            <stop offset="55%" stop-color="#ec4899" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#090d1a" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fbcfe8"/>
-            <stop offset="55%" stop-color="#f472b6"/>
-            <stop offset="100%" stop-color="#be185d"/>
-          </linearGradient>
-        </defs>
-        <circle cx="130" cy="135" r="102" fill="url(#fanGlow)"/>
-        <path d="M130 170 L30 98 A120 120 0 0 1 230 98 Z" fill="url(#blade)" opacity="0.92"/>
-        <path d="M130 170 L54 84 M130 170 L84 68 M130 170 L114 58 M130 170 L146 58 M130 170 L176 68 M130 170 L206 84" stroke="#090d1a" stroke-width="2" opacity="0.42"/>
-        <circle cx="130" cy="170" r="24" fill="#1e1b2e" stroke="#f9a8d4" stroke-width="2.5"/>
-        <circle cx="130" cy="170" r="9" fill="#f43f8e"/>
-        <text x="130" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#f9a8d4">72 TESTS // 97.7% COV</text>
-      </svg>
-    </div>
-  </section>
+  </nav>
 
-  <div class="ribbon"><span class="rib-item"><span class="rib-dot"></span>Python 3.11+</span><span class="rib-item"><span class="rib-dot"></span>SQL</span><span class="rib-item"><span class="rib-dot"></span>UAT & Regression</span><span class="rib-item"><span class="rib-dot"></span>Jira / HP ALM / Scrum</span></div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Dependency-Aware UAT Release Gate &amp; Defect SLA Triage</div>
+      <h1>uat-defect-sla-triage</h1>
+      <p class="lead">
+        Flat UAT pass-rate thresholds approve releases that score 91% to 97% while harboring
+        unresolved critical settlement blockers. This dependency-aware gate pairs pass-rate
+        bars with zero-blocker invariants and Sev-1/Sev-2 SLA tracking.
+      </p>
+      <div class="swatches" aria-label="Celadon Palette">
+        <span class="swatch"><i style="background:#1C2E26"></i>Deep Pine #1C2E26</span>
+        <span class="swatch"><i style="background:#2D4A3E"></i>Celadon Forest #2D4A3E</span>
+        <span class="swatch"><i style="background:#5E8371"></i>Celadon Sage #5E8371</span>
+        <span class="swatch"><i style="background:#8FB3A1"></i>Celadon Jade #8FB3A1</span>
+        <span class="swatch"><i style="background:#B9D3C4"></i>Celadon Mist #B9D3C4</span>
+      </div>
+    </section>
 
-  <div class="section-head" id="kpis">
-    <h2>Verified Measurements</h2>
-    <p>Every figure below is machine-checked offline against committed experiment receipts.</p>
-  </div>
-  <section class="bento">
-    <div class="card"><div class="kpi-l">FALSE-GREEN RATE</div><div class="kpi-v" style="color:#FB7185">24.3%</div><div class="kpi-s">34/140 naive green</div></div>
-    <div class="card"><div class="kpi-l">DEPENDENCY GATE</div><div class="kpi-v" style="color:#34D399">100.0%</div><div class="kpi-s">0 unsafe releases shipped</div></div>
-    <div class="card"><div class="kpi-l">CYCLES AUDITED</div><div class="kpi-v" style="color:#FBBF24">200</div><div class="kpi-s">100 UAT cases per cycle</div></div>
-    <div class="card"><div class="kpi-l">VERIFIED SUITE</div><div class="kpi-v" style="color:#f9a8d4">72 tests</div><div class="kpi-s">97.7% line coverage, zero network</div></div>
-  </section>
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Naive False-Green Rate</div>
+        <div class="kpi-val warn">24.3%</div>
+        <div class="kpi-note">34 of 140 naive-green releases unsafe</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Dependency Gate Accuracy</div>
+        <div class="kpi-val">100.0%</div>
+        <div class="kpi-note">200/200 release decisions exact</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Cycles with SLA Breach</div>
+        <div class="kpi-val warn">50</div>
+        <div class="kpi-note">of 200 cycles (Sev-1 8h / Sev-2 24h)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Verification Suite</div>
+        <div class="kpi-val">72 tests</div>
+        <div class="kpi-note">98.4% line cov | 11/11 receipts verified</div>
+      </div>
+    </section>
 
-  <section class="card" id="explorer">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <h3 style="margin:0;color:var(--pink-soft);">Interactive Audit Records</h3>
-      <input class="search-bar" id="q" type="search" placeholder="Filter by ID, class, or status...">
-    </div>
-    <div style="overflow-x:auto;"><table><thead><tr><th>cycle id</th><th>pass rate</th><th>critical blockers</th><th>naive gate</th><th>dependency gate</th></tr></thead><tbody id="tb"></tbody></table></div>
-  </section>
+    <section id="findings" class="section card prose">
+      <h2>The Uncomfortable Release-Readiness Finding</h2>
+      <p>
+        Across <strong>200 UAT</strong> release cycles (100 test cases each), a standard
+        90% pass-rate sign-off approves <strong>140 release</strong> cycles. Yet
+        <strong>34 of 140 (24.3%)</strong>
+        of those green-lit releases carry an unresolved critical settlement blocker. Raising the pass-rate bar to
+        95% still ships <strong>16 false-green</strong> unsafe releases.
+      </p>
+      <div class="callout">
+        <strong>Dependency-Aware Protection:</strong> Enforcing zero unresolved critical blockers alongside
+        the 90% pass-rate bar achieves <strong>200/200 (100.0%)</strong>
+        accuracy while surfacing <strong>50 cycles</strong> with Sev-1/Sev-2 SLA breaches.
+      </div>
+    </section>
 
-  <div class="section-head" id="adrs" style="margin-top:40px;">
-    <h2>Architecture Decisions</h2>
-    <p>Explicit trade-offs and measurement boundaries documented in docs/adr/.</p>
-  </div>
-  <section class="adr-grid"><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-001</span><span class="adr-year">2026</span></div><h4>Critical-Path Gating</h4><p>Zero-tolerance block on settlement/KYC defects</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-002</span><span class="adr-year">2026</span></div><h4>SLA Severity Weighting</h4><p>Sev-1/Sev-2 resolution SLA tracking</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-003</span><span class="adr-year">2026</span></div><h4>Tagging Boundary</h4><p>Untagged Jira defects escape graph checks</p><span class="adr-pill">Verified Decision</span></div></section>
-</div>
+    <section class="section card">
+      <h2>Naive Gate vs. Dependency-Aware Gate &amp; Threshold Sweep</h2>
+      <img class="media" src="charts/overview_comparison.png" alt="UAT Release Gate Comparison" />
+    </section>
 
-<script>
-const DATA = {"metrics": {"tests_total": 72, "coverage_line_pct": 97.7, "total_cycles": 200, "naive_green_cycles": 140, "false_green_cycles": 34, "false_green_pct": 24.3, "gate_accuracy_pct": 100.0}, "rows": [{"cycle_id": "UAT-42-0001", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0002", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0003", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0004", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0005", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0006", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0007", "pass_rate": "91%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0008", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0009", "pass_rate": "91%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0010", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0011", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0012", "pass_rate": "98%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0013", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0014", "pass_rate": "93%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0015", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0016", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0017", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0018", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0019", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0020", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0021", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0022", "pass_rate": "98%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0023", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0024", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0025", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0026", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0027", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0028", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0029", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0030", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0031", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0032", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0033", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0034", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}]};
-const COLS = ["cycle_id", "pass_rate", "critical_blockers", "naive_gate", "dependency_gate"];
-function render() {
-  const s = document.getElementById("q").value.trim().toLowerCase();
-  const rows = DATA.rows.filter(r => !s || JSON.stringify(r).toLowerCase().includes(s));
-  document.getElementById("tb").innerHTML = rows.map(r => "<tr>" + COLS.map(c => `<td>${r[c]}</td>`).join("") + "</tr>").join("");
-}
-document.getElementById("q").addEventListener("input", render);
-document.getElementById("themeBtn").addEventListener("click", () => {
-  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-});
-render();
-</script>
+    <section id="architecture" class="section card">
+      <h2>System Architecture &amp; Terminal Walkthrough</h2>
+      <div class="grid-2">
+        <div>
+          <img class="media" src="architecture.svg" alt="UAT Gate Architecture" />
+        </div>
+        <div>
+          <img class="media" src="evidence/demo.gif" alt="CLI Verification Terminal Walkthrough" />
+        </div>
+      </div>
+    </section>
+
+    <section id="sweep" class="section card">
+      <h2>Pass-Rate Threshold Sensitivity Sweep (`exp2_gate_sweep.json`)</h2>
+      <table>
+        <thead><tr><th>Flat Pass-Rate Bar</th><th>False-Green Releases Shipped</th><th>Risk Signal</th></tr></thead>
+        <tbody><tr><td><strong>85% Pass Rate</strong></td><td><strong>54 unsafe cycles</strong></td><td><span class='badge warn'>STILL SHIPS BLOCKERS</span></td></tr>
+<tr><td><strong>90% Pass Rate</strong></td><td><strong>34 unsafe cycles</strong></td><td><span class='badge warn'>STILL SHIPS BLOCKERS</span></td></tr>
+<tr><td><strong>95% Pass Rate</strong></td><td><strong>16 unsafe cycles</strong></td><td><span class='badge warn'>STILL SHIPS BLOCKERS</span></td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="explorer" class="section card">
+      <h2>Interactive False-Green Release Explorer (All 34 Blocked Unsafe Cycles)</h2>
+      <div class="controls">
+        <input id="searchBox" type="text" placeholder="Search Cycle ID (e.g. UAT-42-0001)..." />
+        <select id="rateFilter">
+          <option value="ALL">All Pass Rates</option>
+          <option value="95">95%+ Pass Rate (Still Unsafe!)</option>
+          <option value="90">90% to 94% Pass Rate</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Cycle ID</th><th>Pass Rate</th><th>Critical Blockers</th><th>Naive 90% Gate</th><th>Dependency Gate</th></tr>
+          </thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adrs" class="section card">
+      <h2>Architecture Decision Records</h2>
+      <div class="adr-grid">
+        <div class="adr-card">
+          <h3>ADR-001: Dependency-Aware Gate</h3>
+          <p>Require zero critical settlement blockers alongside the 90% pass-rate floor to eliminate 24.3% false-green approvals.</p>
+        </div>
+        <div class="adr-card">
+          <h3>ADR-002: Sev-1/Sev-2 SLA Triage</h3>
+          <p>Track 8-hour Sev-1 and 24-hour Sev-2 turnaround breaches across all 200 cycles to expose triage bottlenecks early.</p>
+        </div>
+        <div class="adr-card">
+          <h3>ADR-003: Fail-Closed CI Gate</h3>
+          <p>Return exit code 2 on false-green detections and emit JSON reports for automated Jira and CI/CD release checks.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built by Lesley Cherian (github.com/levi5785/uat-defect-sla-triage) | Celadon Theme | MIT License
+    </footer>
+  </main>
+
+  <script>
+    const rows = [{"cycle_id": "UAT-42-0001", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0002", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0003", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0004", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0005", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0006", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0007", "pass_rate": "91%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0008", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0009", "pass_rate": "91%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0010", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0011", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0012", "pass_rate": "98%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0013", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0014", "pass_rate": "93%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0015", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0016", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0017", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0018", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0019", "pass_rate": "97%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0020", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0021", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0022", "pass_rate": "98%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0023", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0024", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0025", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0026", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0027", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0028", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0029", "pass_rate": "94%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0030", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0031", "pass_rate": "92%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0032", "pass_rate": "95%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0033", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}, {"cycle_id": "UAT-42-0034", "pass_rate": "96%", "critical_blockers": 1, "naive_gate": "GREEN (UNSAFE)", "dependency_gate": "BLOCKED"}];
+    const tbody = document.getElementById("traceBody");
+    const searchBox = document.getElementById("searchBox");
+    const rateFilter = document.getElementById("rateFilter");
+
+    function render() {
+      const q = searchBox.value.trim().toLowerCase();
+      const band = rateFilter.value;
+      const filtered = rows.filter(r => {
+        const pct = parseInt(r.pass_rate, 10);
+        if (band === "95" && pct < 95) return false;
+        if (band === "90" && pct >= 95) return false;
+        if (q && !r.cycle_id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.cycle_id}</strong></td>
+          <td><strong>${r.pass_rate}</strong></td>
+          <td>${r.critical_blockers}</td>
+          <td><span class="badge warn">${r.naive_gate}</span></td>
+          <td><span class="badge ok">${r.dependency_gate}</span></td>
+        </tr>
+      `).join("");
+    }
+    searchBox.addEventListener("input", render);
+    rateFilter.addEventListener("change", render);
+    render();
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", root.getAttribute("data-theme") === "light" ? "dark" : "light");
+    });
+  </script>
 </body>
 </html>

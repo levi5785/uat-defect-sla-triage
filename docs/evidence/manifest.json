@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    {
+      "file": "docs/evidence/demo.gif",
+      "type": "terminal_walkthrough",
+      "frames": 3,
+      "size_bytes": 53597
+    }
+  ]
+}

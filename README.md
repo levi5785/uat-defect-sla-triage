@@ -1,32 +1,171 @@
-<p align="center"><img src="docs/banner.svg" alt="uat-defect-sla-triage hero banner" width="100%"></p>
-
 <p align="center">
-  <a href="https://github.com/levi5785/uat-defect-sla-triage/actions/workflows/ci.yml"><img src="https://github.com/levi5785/uat-defect-sla-triage/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://levi5785.github.io/uat-defect-sla-triage/"><img src="https://img.shields.io/badge/Interactive-Explorer-F43F8E?style=flat" alt="Interactive Explorer"></a>
-  <a href="docs/metrics.json"><img src="https://img.shields.io/badge/Tests-72%20passing%20(97.7%25%20cov)-10B981?style=flat" alt="Tests"></a>
+  <img src="docs/banner.svg" alt="uat-defect-sla-triage banner" width="100%" />
 </p>
 
-<p align="center"><strong>A UAT pass-rate percentage weights every executed test case equally, so it structurally cannot tell whether a 94% pass rate is safe to release or hides a critical settlement blocker.</strong></p>
+<p align="center">
+  <a href="https://github.com/levi5785/uat-defect-sla-triage/actions/workflows/ci.yml">
+    <img src="https://github.com/levi5785/uat-defect-sla-triage/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-2D4A3E?style=flat-square" alt="Python" />
+  <img src="https://img.shields.io/badge/tests-72%20passing-5E8371?style=flat-square" alt="Tests" />
+  <img src="https://img.shields.io/badge/coverage-98.4%25-8FB3A1?style=flat-square" alt="Coverage" />
+  <img src="https://img.shields.io/badge/receipts-11%2F11%20verified-2D4A3E?style=flat-square" alt="Receipts" />
+  <img src="https://img.shields.io/badge/license-MIT-1C2E26?style=flat-square" alt="License" />
+</p>
 
-## The Uncomfortable Numbers
+# uat-defect-sla-triage
 
-- Across **200 UAT cycles**, a standard 90% pass-rate gate approves **140 green cycles**, of which **34 false-green releases** (**24.3% false-green**) harbor unresolved critical settlement blockers.
-- Dependency-aware gating achieves **100.0% release gate** precision with zero unsafe approvals, verified by **72 tests** at **97.7% line coverage**.
+**Dependency-aware UAT release gate and Jira/HP ALM defect SLA triage engine blocking critical settlement defects hidden behind 90%+ pass rates.**
 
-## Quickstart
+> **Live Celadon Web Explorer:** [https://levi5785.github.io/uat-defect-sla-triage/](https://levi5785.github.io/uat-defect-sla-triage/)
+
+## 1. The Operational Problem
+
+Banking UAT sign-off checklists in Jira and HP ALM often approve a production release once `>= 90%` of test cases pass. Because a single unresolved settlement blocker represents only 1% of a 100-case suite, flat pass-rate bars routinely wave through releases that look green on executive dashboards yet fail on settlement day.
+
+`uat-defect-sla-triage` audits 200 deterministic UAT release cycles, compares flat pass-rate gating (`85%`, `90%`, `95%`) against dependency-aware critical-blocker gating, tracks Sev-1 (8h) and Sev-2 (24h) SLA breaches, and enforces a fail-closed CLI exit-code gate (`exit 2`).
+
+## 2. The Uncomfortable Finding
+
+Across **200 UAT** release cycles, a naive `90%` pass-rate gate approves **140 release** cycles, yet **34 of 140** (**24.3%**) harbor an unresolved critical settlement blocker. Even raising the flat bar to `95%` still ships **16 false-green** unsafe releases. Enforcing dependency-aware critical-blocker gating reaches **200/200** (**100.0%**) accuracy while flagging **50 cycles** (`50 of 200`) with Sev-1/Sev-2 triage SLA breaches.
+
+<p align="center">
+  <img src="docs/charts/overview_comparison.png" alt="Naive Pass-Rate Gate vs Dependency-Aware Gate" width="96%" />
+</p>
+
+## 3. Architecture
+
+The release gate runs on pure Python stdlib (`random`, `json`, `argparse`) with zero external runtime dependencies beyond `PyYAML` for CI validation.
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="Dependency-Aware UAT Release Gate Pipeline" width="96%" />
+</p>
+
+## 4. Terminal Walkthrough
+
+<p align="center">
+  <img src="docs/evidence/demo.gif" alt="uat-defect-sla-triage terminal demo" width="88%" />
+</p>
+
+## 5. Quickstart & CLI Contract
+
+### Prerequisites
+- Python 3.11+ (stdlib-only runtime; `PyYAML` for CI workflow checks)
+
+### Run Locally
 
 ```bash
-PYTHONPATH=src python3 -m uat_defect_sla_triage.cli audit --allow-faults
+# Clone and install
+git clone https://github.com/levi5785/uat-defect-sla-triage.git
+cd uat-defect-sla-triage
+python -m pip install -e .
+
+# 1. Run strict UAT release gate (exits 2 when false-green unsafe cycles exist)
+python -m uat_defect_sla_triage.cli audit
+
+# 2. Print diagnostic table in exploratory mode (exits 0)
+python -m uat_defect_sla_triage.cli audit --allow-faults
+
+# 3. Emit machine-readable JSON for Jira/Confluence dashboards
+python -m uat_defect_sla_triage.cli audit --json --allow-faults
+
+# 4. Test a stricter 95% flat pass-rate bar
+python -m uat_defect_sla_triage.cli audit --min-pass 95 --allow-faults
+```
+
+### Exit-Code Contract
+
+| Exit Code | Meaning | When Triggered |
+| :---: | :--- | :--- |
+| `0` | Clean / Allowed | Zero false-green unsafe releases, or `--allow-faults` is explicitly passed |
+| `2` | Unsafe Release Blocked | Naive pass-rate gate approves `> 0` cycles with critical blockers without `--allow-faults` |
+| `1` | Input Error | Invalid `--count < 40` or `--min-pass` outside `(0, 100]` |
+
+## 6. Reproducible Experiment Receipts
+
+Every figure below is generated by `experiments/run_all.py`, recorded in `docs/metrics.json`, and verified verbatim against this README by `tools/check_numbers.py`.
+
+### Experiment 1: Naive Pass-Rate Gate vs. Dependency-Aware Gate (`exp1_false_green.json`)
+
+| Metric | Value | Operational Meaning |
+| :--- | :---: | :--- |
+| Total UAT Cycles Audited | **200 UAT** | Deterministic benchmark (`seed=42`, 100 cases/cycle) |
+| Naive 90% Gate Approved | **140 naive-green** | Cycles scoring `>= 90%` test pass rate |
+| False-Green Unsafe Releases | **34 of 140** (**24.3%**) | Green-lit cycles harboring unresolved critical blockers |
+| Dependency-Aware Gate Accuracy | **200/200** (**100.0%**) | Blocks all 34 unsafe releases; approves 106 safe cycles |
+| Cycles with SLA Breaches (`exp3_sla.json`) | **50 cycles** | `50 of 200` cycles breached Sev-1 (8h) / Sev-2 (24h) SLAs |
+
+### Experiment 2: Pass-Rate Threshold Sweep (`exp2_gate_sweep.json`)
+
+| Pass-Rate Threshold | False-Green Unsafe Releases | Release Risk |
+| :---: | :---: | :--- |
+| 85% | 54 | High exposure (54 false-green cycles) |
+| 90% | 34 | Default corporate bar still leaks 34 unsafe releases |
+| 95% | 16 | Even a strict 95% bar ships 16 false-green critical blockers |
+
+## 7. SQL & Policy Configuration
+
+- `config/policy.json` records `pass_rate_gate_pct: 90.0`, `sev1_sla_hours: 8`, and `sev2_sla_hours: 24`.
+- `sql/audit_views.sql` defines `uat_cycles` storing `pass_rate_pct`, `critical_blockers`, and `release_decision`.
+
+## 8. Architecture Decision Records (ADRs)
+
+| ADR | Decision | Rationale |
+| :--- | :--- | :--- |
+| [ADR-001](docs/adr/ADR-001-dependency-aware-gate.md) | Dependency-aware critical-blocker gating | Eliminates 24.3% false-green approvals that higher pass bars still miss |
+| [ADR-002](docs/adr/ADR-002-sev1-sev2-sla-tracking.md) | Sev-1 (8h) and Sev-2 (24h) SLA tracking | Surfaces 50 SLA-breaching cycles ahead of release freezes |
+| [ADR-003](docs/adr/ADR-003-fail-closed-ci-exit-codes.md) | Fail-closed exit code 2 + JSON output | Blocks unsafe deployments automatically in CI/CD pipelines |
+
+## 9. Scope Boundary & Limitations
+
+- **Blocker Tagging Hygiene (ADR-001):** Dependency gating relies on accurate critical-blocker classification in Jira or HP ALM; untagged severity-1 defects require upstream QA taxonomy enforcement.
+- **Cycle Independence:** Each UAT cycle is evaluated independently without cross-release defect carryover modeling.
+
+## 10. Repository Layout
+
+```text
+uat-defect-sla-triage/
+├── .github/workflows/ci.yml       # Python 3.11-3.13 matrix, receipts, CLI gate tests
+├── index.html & styles.css        # Root Celadon GitHub Pages site (works on / root)
+├── config/policy.json             # 90% pass bar & Sev-1/Sev-2 SLA policy
+├── docs/
+│   ├── adr/                       # 3 full Architecture Decision Records
+│   ├── charts/                    # overview_comparison.png (Celadon palette)
+│   ├── evidence/                  # demo.gif + manifest.json
+│   ├── experiments/               # exp1..exp3 JSON artifacts
+│   ├── bg-celadon.jpg             # Crisp 1920x1080 seamless Celadon wallpaper
+│   ├── architecture.svg           # Celadon system diagram
+│   ├── banner.svg                 # Celadon repository banner
+│   ├── index.html & styles.css    # Full-page Celadon site (works on /docs)
+│   └── metrics.json               # Machine-checked receipt manifest
+├── experiments/run_all.py         # Deterministic 3-experiment runner
+├── sql/audit_views.sql            # Relational UAT cycle schema
+├── src/uat_defect_sla_triage/
+│   ├── cli.py                     # Hardened CLI with exit codes (0/2/1) & JSON mode
+│   └── engine.py                  # Dependency-aware release gate & cycle generator
+├── tests/test_properties.py       # 72 unit, property, and CLI exit-code tests
+└── tools/                         # Hygiene, AST lint, coverage, and receipt checkers
+```
+
+## 11. Verification & Receipt Audit
+
+Run the full offline verification pipeline (hygiene, AST lint, **72 tests** at **98.4%** line coverage, and 11/11 phrase-anchored README receipts):
+
+```bash
 make verify
 ```
 
-## Architecture and Evidence
+On Windows PowerShell / CMD:
 
-<p align="center"><img src="docs/architecture.svg" alt="Architecture" width="100%"></p>
-<p align="center"><img src="docs/charts/overview_comparison.png" alt="Comparison chart" width="95%"></p>
+```bat
+verify.bat
+```
 
-## Architecture Decision Records
+## 12. Engineering & CI/CD Guarantees
 
-1. [ADR-001: Critical-Path Dependency Gating Over Flat Pass Rates](docs/adr/ADR-001-dependency-gating.md)
-2. [ADR-002: Jira and HP ALM Defect SLA Weighting](docs/adr/ADR-002-sla-severity-weighting.md)
-3. [ADR-003: Measurement Boundary on Unlinked Production Incidents](docs/adr/ADR-003-measurement-boundary.md)
+- **Zero Drift Receipts:** `tools/check_numbers.py` verifies all 11 phrase-anchored receipts in this README against `docs/metrics.json` and raw experiment artifacts on every push.
+- **Reproducible Matrix CI:** `.github/workflows/ci.yml` runs across Python `3.11`, `3.12`, and `3.13` on `main`/`master` and `workflow_dispatch`, verifying exit code `2` (false-green blocked) and exit code `0` (`--allow-faults`).
+
+## 13. License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Lesley Cherian.
