@@ -1,0 +1,8 @@
+{
+  "total_cycles": 200,
+  "naive_green_cycles": 140,
+  "false_green_cycles": 34,
+  "false_green_pct": 24.3,
+  "gate_correct": 200,
+  "gate_accuracy_pct": 100.0
+}

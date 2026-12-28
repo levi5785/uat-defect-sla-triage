@@ -1,0 +1,16 @@
+{
+  "sweep": [
+    {
+      "gate_pct": 85,
+      "false_green": 54
+    },
+    {
+      "gate_pct": 90,
+      "false_green": 34
+    },
+    {
+      "gate_pct": 95,
+      "false_green": 16
+    }
+  ]
+}

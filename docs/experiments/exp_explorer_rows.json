@@ -1,0 +1,240 @@
+[
+  {
+    "cycle_id": "UAT-42-0001",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0002",
+    "pass_rate": "95%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0003",
+    "pass_rate": "94%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0004",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0005",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0006",
+    "pass_rate": "97%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0007",
+    "pass_rate": "91%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0008",
+    "pass_rate": "94%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0009",
+    "pass_rate": "91%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0010",
+    "pass_rate": "94%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0011",
+    "pass_rate": "97%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0012",
+    "pass_rate": "98%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0013",
+    "pass_rate": "95%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0014",
+    "pass_rate": "93%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0015",
+    "pass_rate": "97%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0016",
+    "pass_rate": "95%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0017",
+    "pass_rate": "94%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0018",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0019",
+    "pass_rate": "97%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0020",
+    "pass_rate": "96%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0021",
+    "pass_rate": "95%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0022",
+    "pass_rate": "98%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0023",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0024",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0025",
+    "pass_rate": "95%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0026",
+    "pass_rate": "96%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0027",
+    "pass_rate": "94%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0028",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0029",
+    "pass_rate": "94%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0030",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0031",
+    "pass_rate": "92%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0032",
+    "pass_rate": "95%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0033",
+    "pass_rate": "96%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  },
+  {
+    "cycle_id": "UAT-42-0034",
+    "pass_rate": "96%",
+    "critical_blockers": 1,
+    "naive_gate": "GREEN (UNSAFE)",
+    "dependency_gate": "BLOCKED"
+  }
+]

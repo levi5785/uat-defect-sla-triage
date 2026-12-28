@@ -1,0 +1,18 @@
+{
+  "title": "Naive Pass-Rate Gate vs. Dependency-Aware Gate (200 UAT Cycles)",
+  "labels": [
+    "Safe Releases",
+    "Unsafe Releases Approved"
+  ],
+  "series_a_name": "Naive 90% Pass-Rate Gate",
+  "series_a": [
+    106,
+    34
+  ],
+  "series_b_name": "Dependency-Aware Gate",
+  "series_b": [
+    106,
+    0
+  ],
+  "ylabel": "Release Cycles (count)"
+}
