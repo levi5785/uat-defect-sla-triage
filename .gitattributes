@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sql linguist-detectable=true
+*.sh linguist-detectable=true
+Makefile linguist-detectable=true
+Dockerfile linguist-detectable=true
+docs/index.html linguist-detectable=true
+docs/charts/* linguist-generated=true
+docs/experiments/* linguist-generated=true
+docs/metrics.json linguist-generated=true
+data/fixtures/* linguist-vendored=true
