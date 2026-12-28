@@ -1,0 +1,5 @@
+{
+  "pass_rate_gate_pct": 90.0,
+  "sev1_sla_hours": 8,
+  "sev2_sla_hours": 24
+}
